@@ -5,6 +5,8 @@ library(purrr)
 
 person_dirs <- list.dirs(".", full.names = TRUE, recursive = FALSE)
 person_dirs <- person_dirs[!basename(person_dirs) %in% c("data_clean", "www", ".git", ".Rproj.user")]
+# divides "dane" into directories one for each person
+person_dirs <- list.dirs(person_dirs[[1]], full.names = TRUE, recursive = FALSE)
 
 read_person_spotify <- function(dir_path) {
   person_name <- basename(dir_path)
@@ -27,7 +29,9 @@ read_person_spotify <- function(dir_path) {
       ts_local = ts_local,
       date_local = as.Date(ts_local),
       hour_local = hour(ts_local),
-      min_played = as.numeric(raw$ms_played) / 60000
+      min_played = as.numeric(raw$ms_played) / 60000,
+      song_name = raw$master_metadata_track_name,
+      artist_name = raw$master_metadata_album_artist_name
     )
   })
 }
